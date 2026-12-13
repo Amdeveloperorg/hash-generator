@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Free SHA-256 Hash Generator Online | Am Developer</title>
+<meta name="description" content="Generate SHA-256 hashes from text and files online for free. Create and verify 64-character hexadecimal checksums securely in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Am Developer">
+<meta name="theme-color" content="#1859d1">
+
+<link rel="canonical" href="https://amdeveloper.site/projects/hash-generator.html">
+<link rel="icon" type="image/png" href="https://amdeveloper.site/images/logo.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Am Developer">
+<meta property="og:title" content="Free SHA-256 Hash Generator Online">
+<meta property="og:description" content="Generate and verify SHA-256 hashes from text and files directly in your browser.">
+<meta property="og:url" content="https://amdeveloper.site/projects/hash-generator.html">
+<meta property="og:image" content="https://amdeveloper.site/images/logo.png">
+<meta property="og:image:alt" content="Am Developer logo">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free SHA-256 Hash Generator">
+<meta name="twitter:description" content="Free browser-based SHA-256 hash and checksum generator.">
+<meta name="twitter:image" content="https://amdeveloper.site/images/logo.png">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "SHA-256 Hash Generator",
+    "url": "https://amdeveloper.site/projects/hash-generator.html",
+    "description": "Free online SHA-256 text and file hash generator with checksum verification.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and Web Crypto",
+    "isAccessibleForFree": true,
+    "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+    },
+    "publisher": {
+        "@type": "Organization",
+        "name": "Am Developer",
+        "url": "https://amdeveloper.site/",
+        "logo": "https://amdeveloper.site/images/logo.png"
+    }
+}
+</script>
+
+<style>
+:root {
+    --blue: #1859d1;
+    --dark: #17263e;
+    --muted: #52647b;
+    --border: #dbe3ef;
+    --background: #f5f7fb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--dark);
+    background: var(--background);
+    line-height: 1.6;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+.nav, footer {
+    max-width: 1100px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--dark);
+    font-weight: 800;
+}
+.brand img { object-fit: contain; }
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 38px 24px 50px;
+}
+.category {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin: 10px 0 14px;
+}
+p { margin: 0 0 12px; }
+.subtitle { color: var(--muted); }
+.panel, .info {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 24px 0;
+}
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 8px;
+}
+textarea, input, select {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #b7c6da;
+    border-radius: 9px;
+    padding: 12px;
+    background: white;
+    color: var(--dark);
+    font: inherit;
+}
+textarea {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 14px;
+    resize: vertical;
+    overflow-wrap: anywhere;
+}
+textarea[readonly] { background: #f0f5ff; }
+.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.two > div { min-width: 0; }
+.field { margin-bottom: 20px; }
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 12px 0 20px;
+}
+button {
+    border: 1px solid var(--blue);
+    border-radius: 9px;
+    background: var(--blue);
+    color: white;
+    padding: 11px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+}
+button:hover { background: #1249ae; }
+button.secondary {
+    background: white;
+    color: var(--blue);
+    border-color: #a7bfe9;
+}
+button.secondary:hover { background: #edf3ff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.verification {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+.verification h2 { font-size: 20px; margin: 0 0 10px; }
+.hint, .privacy, #status, #verificationStatus {
+    font-size: 13px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.error { color: #b42318 !important; }
+.success { color: #167348 !important; }
+#status:empty, #verificationStatus:empty,
+[hidden] { display: none !important; }
+.info h2 { font-size: 22px; margin: 0 0 12px; }
+.info h3 { font-size: 16px; margin: 18px 0 6px; }
+.info p { color: var(--muted); }
+.example {
+    padding: 14px;
+    background: #f0f5ff;
+    border-radius: 9px;
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+footer {
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+:focus-visible {
+    outline: 3px solid #80a7f7;
+    outline-offset: 3px;
+}
+@media (max-width: 650px) {
+    main { padding: 28px 16px 40px; }
+    .nav, footer { padding: 14px 16px; }
+    .panel, .info { padding: 18px; }
+    .two { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <a class="brand" href="https://amdeveloper.site/">
+            <img src="https://amdeveloper.site/images/logo.png"
+                 width="48" height="48" alt="Am Developer logo">
+            <span>
+                Am Developer
+                <small>FREE ONLINE TOOLS</small>
+            </span>
+        </a>
+        <a href="https://amdeveloper.site/">Main Website</a>
+    </div>
+</header>
+
+<main>
+<article>
+
+    <span class="category">Security &amp; Developer Tools</span>
+
+    <h1>Free SHA-256 Hash Generator Online</h1>
+
+    <p class="subtitle">
+        Generate SHA-256 hashes from text and files, and verify
+        checksums directly in your browser.
+    </p>
+
+    <noscript>
+        <p class="error">Please enable JavaScript to use this tool.</p>
+    </noscript>
+
+    <section class="panel" aria-label="SHA-256 hash generator">
+
+        <div class="two">
+            <div>
+                <label for="mode">Input Type</label>
+                <select id="mode">
+                    <option value="text">Text Input</option>
+                    <option value="file">File Input</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="format">Output Format</label>
+                <select id="format">
+                    <option value="lower">Lowercase Hexadecimal</option>
+                    <option value="upper">Uppercase Hexadecimal</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="field" id="textField">
+            <label for="source">Enter your text</label>
+            <textarea id="source" rows="7" maxlength="1048576"
+                      placeholder="Type or paste text to generate SHA-256..."
+                      spellcheck="false"></textarea>
+
+            <p class="hint">
+                Text is encoded as UTF-8. Spaces and line breaks
+                affect the generated hash.
+            </p>
+        </div>
+
+        <div class="field" id="fileField" hidden>
+            <label for="file">Select a file</label>
+            <input type="file" id="file">
+
+            <p class="hint">
+                Supports any file type up to 25 MiB.
+                The file is read locally and is not uploaded.
+            </p>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="generate">Generate SHA-256</button>
+
+            <button type="button" id="example" class="secondary">
+                Load Example
+            </button>
+
+            <button type="button" id="clear" class="secondary">
+                Clear All
+            </button>
+        </div>
+
+        <label for="output">Generated SHA-256 Hash</label>
+
+        <textarea id="output" rows="3" readonly
+                  placeholder="Your 64-character SHA-256 hash..."
+                  spellcheck="false"></textarea>
+
+        <p class="hint" id="summary">
+            SHA-256 produces a 256-bit digest.
+        </p>
+
+        <div class="actions">
+            <button type="button" id="copy" class="secondary" disabled>
+                Copy Hash
+            </button>
+        </div>
+
+        <p id="status" role="status" aria-live="polite"></p>
+
+        <div class="verification">
+            <h2>Verify SHA-256 Checksum</h2>
+
+            <p class="hint">
+                Compare your generated hash against an expected SHA-256
+                checksum from a trusted source.
+            </p>
+
+            <label for="expected">Expected SHA-256 Hash</label>
+
+            <input type="text" id="expected"
+                   placeholder="Paste the expected 64-character hash"
+                   autocomplete="off" spellcheck="false">
+
+            <div class="actions">
+                <button type="button" id="verify"
+                        class="secondary" disabled>
+                    Verify Hash
+                </button>
+            </div>
+
+            <p id="verificationStatus"
+               role="status" aria-live="polite"></p>
+        </div>
+
+    </section>
+
+    <p class="privacy">
+        Free to use · No registration required ·
+        Text and files are processed locally in your browser.
+    </p>
+
+    <section class="info">
+        <h2>What is SHA-256?</h2>
+
+        <p>
+            SHA-256 stands for Secure Hash Algorithm 256-bit.
+            It is a cryptographic hash function that produces
+            a fixed-length 256-bit digest, commonly represented
+            using 64 hexadecimal characters.
+        </p>
+
+        <h3>SHA-256 Example</h3>
+
+        <div class="example">
+            Input: abc<br><br>
+            SHA-256:<br>
+            ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+        </div>
+
+        <h3>How to use this generator</h3>
+        <ol>
+            <li>Select text or file input.</li>
+            <li>Enter your text or choose a local file.</li>
+            <li>Click Generate SHA-256.</li>
+            <li>Copy the result or compare it with an expected hash.</li>
+        </ol>
+
+        <h3>Common Uses</h3>
+        <ul>
+            <li>File integrity verification.</li>
+            <li>Software checksum comparison.</li>
+            <li>Development and debugging.</li>
+            <li>Cryptography education and research.</li>
+        </ul>
+    </section>
+
+    <section class="info">
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Can a SHA-256 hash be decrypted?</h3>
+        <p>
+            SHA-256 is a one-way hash function, not encryption.
+            It has no decryption operation, although predictable
+            inputs may be discovered by guessing and comparing hashes.
+        </p>
+
+        <h3>Is SHA-256 suitable for storing passwords?</h3>
+        <p>
+            Plain SHA-256 alone is not suitable for password storage.
+            Use a dedicated password-hashing algorithm such as
+            Argon2id with appropriate salts and parameters.
+        </p>
+
+        <h3>Does a matching checksum prove a file is safe?</h3>
+        <p>
+            No. It indicates that the generated and expected digests
+            match. Use an independently trusted checksum and verify
+            the source of the file.
+        </p>
+
+        <h3>Are my files uploaded to a server?</h3>
+        <p>
+            No. Hashing takes place locally using the Web Crypto API.
+            The brand logo is loaded from the Am Developer website.
+        </p>
+
+        <h3>Why does this tool require HTTPS?</h3>
+        <p>
+            The Web Crypto digest API requires a secure browser context,
+            such as HTTPS or trusted localhost.
+        </p>
+    </section>
+
+</article>
+</main>
+
+<footer>
+    <span>Am Developer · Free Browser-Based Utilities</span>
+    <span>
+        <a href="https://amdeveloper.site/">Website</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/Amdeveloperorg/hash-generator"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+</footer>
+
+<script>
+"use strict";
+
+// Core hash functions
+async function sha256(data, cryptoAPI = globalThis.crypto) {
+    if (!cryptoAPI || !cryptoAPI.subtle) {
+        throw new Error("Web Crypto is unavailable. Use HTTPS or localhost.");
+    }
+
+    const bytes = typeof data === "string"
+        ? new TextEncoder().encode(data)
+        : data;
+
+    const digest = await cryptoAPI.subtle.digest("SHA-256", bytes);
+
+    return Array.from(
+        new Uint8Array(digest),
+        byte => byte.toString(16).padStart(2, "0")
+    ).join("");
+}
+
+function verifyHash(actual, expected) {
+    const checksum = expected.trim();
+
+    if (!/^[a-fA-F0-9]{64}$/.test(checksum)) {
+        throw new Error("Enter a valid 64-character hexadecimal SHA-256 hash.");
+    }
+
+    return actual.toLowerCase() === checksum.toLowerCase();
+}
+
+// Browser interface
+const $ = id => document.getElementById(id);
+
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+
+let currentHash = "";
+let requestVersion = 0;
+
+function setStatus(message = "", type = "") {
+    $("status").textContent = message;
+    $("status").className = type;
+}
+
+function setVerification(message = "", type = "") {
+    $("verificationStatus").textContent = message;
+    $("verificationStatus").className = type;
+}
+
+function updateOutput() {
+    $("output").value = $("format").value === "upper"
+        ? currentHash.toUpperCase()
+        : currentHash;
+
+    $("copy").disabled = !currentHash;
+    $("verify").disabled = !currentHash;
+}
+
+function invalidate() {
+    requestVersion++;
+    currentHash = "";
+
+    $("generate").disabled = false;
+    $("summary").textContent = "SHA-256 produces a 256-bit digest.";
+
+    updateOutput();
+    setStatus();
+    setVerification();
+}
+
+function updateMode() {
+    const fileMode = $("mode").value === "file";
+
+    $("textField").hidden = fileMode;
+    $("fileField").hidden = !fileMode;
+
+    invalidate();
+}
+
+async function generateHash() {
+    invalidate();
+
+    const version = requestVersion;
+
+    $("generate").disabled = true;
+    setStatus("Generating SHA-256 hash...");
+
+    try {
+        if (!window.isSecureContext) {
+            throw new Error("Please open this tool over HTTPS or localhost.");
+        }
+
+        let data;
+        let size;
+
+        if ($("mode").value === "file") {
+            const file = $("file").files[0];
+
+            if (!file) {
+                throw new Error("Please select a file first.");
+            }
+
+            if (file.size > MAX_FILE_SIZE) {
+                throw new Error("Please select a file up to 25 MiB.");
+            }
+
+            data = await file.arrayBuffer();
+            size = data.byteLength;
+
+        } else {
+            data = new TextEncoder().encode($("source").value);
+            size = data.byteLength;
+        }
+
+        if (version !== requestVersion) return;
+
+        const hash = await sha256(data);
+
+        if (version !== requestVersion) return;
+
+        currentHash = hash;
+        updateOutput();
+
+        $("summary").textContent =
+            size.toLocaleString("en-IN") +
+            " input bytes · 256 bits · 64 hexadecimal characters";
+
+        setStatus("SHA-256 hash generated successfully.", "success");
+
+    } catch (error) {
+        if (version === requestVersion) {
+            setStatus(error.message || "Unable to generate hash.", "error");
+        }
+
+    } finally {
+        if (version === requestVersion) {
+            $("generate").disabled = false;
+        }
+    }
+}
+
+$("generate").addEventListener("click", generateHash);
+
+$("mode").addEventListener("change", updateMode);
+$("source").addEventListener("input", invalidate);
+$("file").addEventListener("change", invalidate);
+$("format").addEventListener("change", updateOutput);
+
+$("expected").addEventListener("input", () => setVerification());
+
+$("verify").addEventListener("click", () => {
+    if (!currentHash) return;
+
+    try {
+        const matches = verifyHash(currentHash, $("expected").value);
+
+        setVerification(
+            matches
+                ? "Checksum matches."
+                : "Checksum does not match.",
+            matches ? "success" : "error"
+        );
+
+    } catch (error) {
+        setVerification(error.message, "error");
+    }
+});
+
+$("copy").addEventListener("click", async () => {
+    if (!currentHash) return;
+
+    try {
+        if (!navigator.clipboard || !window.isSecureContext) {
+            throw new Error("Clipboard unavailable");
+        }
+
+        await navigator.clipboard.writeText($("output").value);
+
+        setStatus("Hash copied successfully.", "success");
+
+    } catch {
+        $("output").focus();
+        $("output").select();
+
+        setStatus("Use Ctrl+C or your device's Copy command.");
+    }
+});
+
+$("example").addEventListener("click", () => {
+    $("mode").value = "text";
+    $("source").value = "abc";
+    $("file").value = "";
+
+    $("expected").value =
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+
+    updateMode();
+    setStatus("Example loaded. Click Generate SHA-256.");
+});
+
+$("clear").addEventListener("click", () => {
+    $("source").value = "";
+    $("file").value = "";
+    $("expected").value = "";
+
+    invalidate();
+});
+
+updateMode();
+</script>
+
+</body>
+</html>
